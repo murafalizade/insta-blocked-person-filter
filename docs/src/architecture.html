@@ -1,0 +1,137 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  :root {
+    --ink: #16161a;
+    --muted: #6b6b75;
+    --line: #d7d7dd;
+    --panel: #f7f7f9;
+    --accent: #d6336c;
+    --accent-soft: #fdeef4;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 1120px;
+    padding: 36px 40px 30px;
+    background: #fff;
+    color: var(--ink);
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1 { font-size: 17px; letter-spacing: -0.01em; }
+  h1 + p { color: var(--muted); margin-top: 4px; font-size: 13px; }
+
+  .lanes { display: grid; grid-template-columns: 1fr 66px 1fr 66px 1fr; align-items: stretch; margin-top: 26px; }
+
+  .lane {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    padding: 14px 16px 16px;
+  }
+  .lane.engine { background: var(--accent-soft); border-color: #f3c8d9; }
+
+  .lane h2 {
+    font-size: 12px; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--muted); font-weight: 600;
+  }
+  .lane.engine h2 { color: var(--accent); }
+  .lane .where { font-size: 11px; color: var(--muted); margin-top: 2px; font-variant: tabular-nums; }
+
+  ul { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 7px; }
+  li { padding-left: 14px; position: relative; font-size: 13px; }
+  li::before {
+    content: ''; position: absolute; left: 0; top: 7px;
+    width: 5px; height: 5px; border-radius: 50%; background: var(--line);
+  }
+  .lane.engine li::before { background: #e79ab9; }
+  li b { font-weight: 600; }
+  li span { color: var(--muted); }
+
+  .arrow { display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .arrow div { text-align: center; color: var(--muted); font-size: 16px; line-height: 1; }
+  .arrow div small { display: block; font-size: 10px; letter-spacing: .04em; margin-top: 3px; }
+
+  .routes { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 20px; }
+  .routes h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+  .routes > p { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .routegrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+  .route { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .route .n {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ink); color: #fff; font-size: 11px; font-weight: 600;
+  }
+  .route h3 { display: inline; font-size: 13px; margin-left: 7px; }
+  .route p { color: var(--muted); font-size: 12.5px; margin-top: 7px; }
+  .route code { font-size: 12px; background: var(--panel); padding: 1px 4px; border-radius: 4px; }
+</style>
+
+<h1>Instagram Face Filter — on-device recognition pipeline</h1>
+<p>No server and no network calls beyond Instagram itself. Models load once and stay resident.</p>
+
+<div class="lanes">
+  <section class="lane">
+    <h2>Content script</h2>
+    <div class="where">instagram.com, document_start</div>
+    <ul>
+      <li><b>Discover</b> <span>&lt;img&gt; and &lt;video&gt; via MutationObserver</span></li>
+      <li><b>Blur first</b> <span>candidate media is hidden before its verdict is known</span></li>
+      <li><b>Scan on view</b> <span>IntersectionObserver, 250px margin</span></li>
+      <li><b>Apply verdict</b> <span>CSS filter; double-click reveals</span></li>
+    </ul>
+  </section>
+
+  <div class="arrow">
+    <div>&rarr;<small>MEDIA</small></div>
+    <div>&larr;<small>VERDICT</small></div>
+  </div>
+
+  <section class="lane">
+    <h2>Service worker</h2>
+    <div class="where">MV3 background, ~5 KB</div>
+    <ul>
+      <li><b>Route</b> <span>page &harr; engine &harr; UI messages</span></li>
+      <li><b>Own state</b> <span>settings and blocklist in chrome.storage</span></li>
+      <li><b>Push references</b> <span>once per change, not per scan</span></li>
+      <li><b>Throttle</b> <span>screenshots to Chrome's 2/sec ceiling</span></li>
+    </ul>
+  </section>
+
+  <div class="arrow">
+    <div>&rarr;<small>PIXELS</small></div>
+    <div>&larr;<small>MATCH</small></div>
+  </div>
+
+  <section class="lane engine">
+    <h2>Offscreen document</h2>
+    <div class="where">persistent; the only model host</div>
+    <ul>
+      <li><b>SCRFD-500M</b> <span>&rarr; boxes + 5 landmarks (2.5 MB)</span></li>
+      <li><b>Align</b> <span>similarity transform &rarr; 112&times;112 crop</span></li>
+      <li><b>MobileFaceNet</b> <span>&rarr; 512-d embedding (13.6 MB)</span></li>
+      <li><b>Cosine match</b> <span>dot product vs each reference</span></li>
+      <li><b>Cache</b> <span>600-entry LRU keyed by media path</span></li>
+    </ul>
+  </section>
+</div>
+
+<section class="routes">
+  <h2>Three ways to reach the pixels</h2>
+  <p>Browsers deliberately make cross-origin image data unreadable, so each kind of Instagram media needs a different route.</p>
+  <div class="routegrid">
+    <div class="route">
+      <span class="n">1</span><h3>CDN still images</h3>
+      <p>Profile pictures, feed posts, story-tray avatars. Fetched <em>inside</em> the extension, which sidesteps canvas tainting and lets verdicts cache by URL path — CDN query parameters rotate, the path does not.</p>
+    </div>
+    <div class="route">
+      <span class="n">2</span><h3>Stories &amp; reels</h3>
+      <p>Delivered over MSE as a <code>blob:</code> URL owned by the page origin, so frames read straight off a canvas. A CSS filter never affects <code>drawImage</code>, so the extension's own blur cannot feed back into what the detector sees.</p>
+    </div>
+    <div class="route">
+      <span class="n">3</span><h3>Plain cross-origin video</h3>
+      <p>Unreadable either way; last resort is a tab screenshot. That <em>would</em> capture the blur, so this route latches one verdict per media item instead of sampling. Under strict mode, uninspectable media stays hidden.</p>
+    </div>
+  </div>
+</section>

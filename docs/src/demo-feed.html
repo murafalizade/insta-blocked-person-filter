@@ -1,0 +1,39 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>integration harness</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    width: 380px; margin: 0 auto; background: #fff; color: #16161a;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .bar { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 13px; border-bottom: 1px solid #efeff1; }
+  .bar b { font-size: 14px; letter-spacing: -0.01em; }
+  .bar span { font-size: 10px; color: #a6a6b0; }
+
+  .tray { display: flex; gap: 14px; padding: 12px 13px; border-bottom: 1px solid #efeff1; }
+  .tray figure { width: 58px; text-align: center; }
+  .tray img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; padding: 2px; border: 2px solid #d6336c; display: block; }
+  .tray figcaption { font-size: 10px; color: #6b6b75; margin-top: 4px; white-space: nowrap; }
+
+  .head { display: flex; align-items: center; gap: 8px; padding: 10px 13px; }
+  .head img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+  .head b { font-size: 12.5px; }
+  .photo { width: 380px; height: 380px; object-fit: cover; display: block; }
+  .caption { padding: 9px 13px 14px; font-size: 12px; color: #52525c; }
+  .caption b { color: #16161a; }
+</style>
+
+<div class="bar"><b>Feed</b><span>integration harness &mdash; not instagram.com</span></div>
+
+<div class="tray">
+  <figure><img src="/media/obama_a.jpg" alt="" /><figcaption>blocked</figcaption></figure>
+  <figure><img src="/media/merkel.jpg" alt="" /><figcaption>other_a</figcaption></figure>
+  <figure><img src="/media/biden.jpg" alt="" /><figcaption>other_b</figcaption></figure>
+  <figure><img src="/media/obama_b.jpg" alt="" /><figcaption>blocked</figcaption></figure>
+</div>
+
+<div class="head"><img src="/media/obama_b.jpg" alt="" /><b>blocked_account</b></div>
+<img class="photo" src="/media/obama_a.jpg" alt="" />
+<p class="caption"><b>blocked_account</b> &mdash; a different photo of the enrolled person, plus their 32&nbsp;px avatar</p>

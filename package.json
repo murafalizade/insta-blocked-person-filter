@@ -1,0 +1,25 @@
+{
+  "name": "insta-face-filter",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension: on-device face recognition that blurs blocklisted people in Instagram stories, profile pictures and feed.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "test": "npm run test:pipeline && npm run test:extension",
+    "test:pipeline": "node tools/test-pipeline.mjs",
+    "test:extension": "npm run build && node tools/smoke-extension.mjs",
+    "fetch-test-faces": "node tools/fetch-test-faces.mjs",
+    "install-chrome": "npx puppeteer browsers install chrome@stable",
+    "capture-docs": "npm run build && node tools/capture-docs.mjs"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "esbuild": "^0.25.0",
+    "puppeteer-core": "^25.19.0"
+  },
+  "dependencies": {
+    "onnxruntime-web": "^1.23.0"
+  }
+}

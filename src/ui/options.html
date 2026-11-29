@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Instagram Face Filter — blocklist</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>
+      body { max-width: 640px; margin: 0 auto; padding: 28px 20px 60px; }
+      header { margin-bottom: 18px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Instagram Face Filter</h1>
+      <p>
+        Add a few clear photos of each person you want hidden. Faces are turned into
+        a 512-number fingerprint on your machine — the photos themselves are never
+        uploaded anywhere, and the extension works with no network access at all.
+      </p>
+    </header>
+
+    <div class="card">
+      <h2>Add a face</h2>
+      <div class="row">
+        <input type="text" id="label" class="grow" placeholder="Name (optional)" />
+      </div>
+      <div class="row">
+        <div class="dropzone grow" id="dropzone">
+          Drop photos here, or click to choose files.<br />
+          <span style="font-size:12px">The largest face in each photo is enrolled.</span>
+        </div>
+      </div>
+      <input type="file" id="file" accept="image/*" multiple hidden />
+      <div class="status" id="status"></div>
+    </div>
+
+    <div class="card">
+      <div class="row spread" style="margin-bottom: 10px">
+        <h2 style="margin: 0">Blocklist</h2>
+        <span class="muted" id="summary"></span>
+      </div>
+      <div class="entries" id="entries"></div>
+    </div>
+
+    <div class="card">
+      <h2>Matching</h2>
+      <div class="row">
+        <label for="threshold" class="grow">
+          Sensitivity
+          <span class="muted">— higher blurs only near-certain matches</span>
+        </label>
+        <input type="range" id="threshold" min="0.25" max="0.7" step="0.01" />
+        <span class="value" id="thresholdValue"></span>
+      </div>
+      <div class="row">
+        <label for="minMediaSize" class="grow">Smallest media to scan (px)</label>
+        <input type="number" id="minMediaSize" min="16" max="400" step="4" style="width: 80px" />
+      </div>
+      <div class="row">
+        <label for="videoIntervalMs" class="grow">Story sampling interval (ms)</label>
+        <input type="number" id="videoIntervalMs" min="600" max="5000" step="100" style="width: 80px" />
+      </div>
+      <div class="row">
+        <label for="revealSeconds" class="grow">Double-click reveal duration (s)</label>
+        <input type="number" id="revealSeconds" min="1" max="120" step="1" style="width: 80px" />
+      </div>
+    </div>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

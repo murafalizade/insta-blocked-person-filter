@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "Instagram Face Filter",
+  "version": "0.1.0",
+  "description": "Blurs stories, profile pictures and posts showing people on your personal blocklist. All face recognition runs on-device.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "offscreen",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://*.instagram.com/*",
+    "https://*.cdninstagram.com/*",
+    "https://*.fbcdn.net/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.instagram.com/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/content.css"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "action": {
+    "default_title": "Instagram Face Filter",
+    "default_popup": "ui/popup.html"
+  },
+  "options_page": "ui/options.html"
+}

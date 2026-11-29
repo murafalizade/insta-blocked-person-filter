@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Instagram Face Filter</title>
+    <link rel="stylesheet" href="ui.css" />
+    <style>body { width: 300px; padding: 14px; }</style>
+  </head>
+  <body>
+    <div class="row spread">
+      <h1>Face Filter</h1>
+      <label class="switch">
+        <input type="checkbox" id="enabled" />
+        <span></span>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="row spread">
+        <span id="count" class="muted">Loading…</span>
+        <button id="manage">Manage faces</button>
+      </div>
+      <div class="row">
+        <label for="strength" class="grow">Blur</label>
+        <input type="range" id="strength" min="6" max="60" step="2" />
+        <span class="value" id="strengthValue"></span>
+      </div>
+      <div class="row">
+        <label for="threshold" class="grow">Sensitivity</label>
+        <input type="range" id="threshold" min="0.25" max="0.7" step="0.01" />
+        <span class="value" id="thresholdValue"></span>
+      </div>
+      <div class="row">
+        <label for="strict" class="grow">Blur before checking</label>
+        <label class="switch"><input type="checkbox" id="strict" /><span></span></label>
+      </div>
+      <div class="row">
+        <label for="video" class="grow">Scan stories &amp; reels</label>
+        <label class="switch"><input type="checkbox" id="video" /><span></span></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>This session</h2>
+      <div class="stats" id="stats"></div>
+      <div class="row" style="margin-top: 10px">
+        <button id="clearCache" class="ghost grow">Re-check everything</button>
+      </div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

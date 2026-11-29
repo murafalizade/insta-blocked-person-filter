@@ -1,0 +1,21 @@
+/* Blur is applied with CSS filters so the underlying media is never replaced:
+   nothing in the page's own layout or React state is disturbed. */
+.ifb-pending {
+  filter: blur(14px) saturate(0.55) !important;
+  transition: filter 120ms ease-out;
+}
+
+.ifb-blocked {
+  filter: blur(var(--ifb-strength, 26px)) saturate(0.4) brightness(0.92) !important;
+  transition: filter 120ms ease-out;
+}
+
+.ifb-blocked:hover {
+  cursor: zoom-in;
+}
+
+.ifb-revealed {
+  filter: none !important;
+  outline: 2px dashed rgba(255, 70, 70, 0.75);
+  outline-offset: -2px;
+}

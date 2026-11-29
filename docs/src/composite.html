@@ -1,0 +1,29 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    padding: 20px 20px 22px; background: #fff; color: #16161a; width: max-content;
+    font: 13px/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .pair { display: flex; gap: 20px; align-items: flex-start; }
+  figure { margin: 0; }
+  figcaption { display: flex; align-items: baseline; gap: 7px; margin-bottom: 8px; }
+  figcaption b { font-size: 13px; white-space: nowrap; }
+  figcaption span.note { font-size: 11.5px; color: #6b6b75; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #c9c9d1; flex: none; }
+  .accent .dot { background: #d6336c; }
+  img { display: block; border: 1px solid #e4e4e9; border-radius: 10px; }
+</style>
+<div class="pair" id="pair"></div>
+<script>
+  window.render = (items) => {
+    document.getElementById('pair').innerHTML = items.map((item) => `
+      <figure class="${item.accent ? 'accent' : ''}">
+        <figcaption><span class="dot"></span><b>${item.label}</b><span class="note">${item.note ?? ''}</span></figcaption>
+        <img src="data:image/png;base64,${item.image}" />
+      </figure>`).join('');
+    return Promise.all([...document.images].map((image) => image.decode().catch(() => {})));
+  };
+</script>
